@@ -1,0 +1,1141 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #111211;
+    color: #d8d1c4;
+    font-family: "Cormorant Garamond", serif;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* =========================================
+   CORES
+========================================= */
+
+:root {
+    --black: #111211;
+    --dark: #191a18;
+    --dark-brown: #29231d;
+
+    --paper: #c7bca7;
+    --paper-light: #ddd4c3;
+
+    --text: #d8d1c4;
+    --muted: #999286;
+
+    --red: #8c3934;
+    --red-dark: #5d2825;
+
+    --brown: #624b36;
+
+    --line: rgba(216, 209, 196, 0.25);
+}
+
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    height: 80px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6%;
+
+    background: rgba(17, 18, 17, 0.95);
+
+    border-bottom: 1px solid var(--line);
+
+    z-index: 1000;
+
+    backdrop-filter: blur(8px);
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+
+    font-family: "Special Elite", monospace;
+}
+
+.logo span {
+    font-size: 20px;
+    letter-spacing: 3px;
+}
+
+.logo small {
+    font-size: 8px;
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar nav a {
+    font-family: "Special Elite", monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+
+    color: var(--muted);
+
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: var(--paper);
+}
+
+.menu-button {
+    display: none;
+
+    border: 1px solid var(--line);
+
+    background: transparent;
+    color: var(--text);
+
+    padding: 8px 12px;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+    min-height: 100vh;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(20, 21, 19, 0.8),
+            rgba(20, 21, 19, 0.92)
+        ),
+        url("assets/capa.png");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 3px,
+            rgba(255,255,255,0.015) 4px
+        );
+}
+
+.hero-content {
+    position: relative;
+
+    max-width: 900px;
+
+    padding: 40px;
+
+    z-index: 2;
+}
+
+.classification {
+    font-family: "Special Elite", monospace;
+
+    color: #a66b66;
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: "Special Elite", monospace;
+
+    font-size: clamp(70px, 13vw, 170px);
+
+    line-height: 0.8;
+
+    letter-spacing: 10px;
+
+    color: var(--paper);
+
+    text-shadow:
+        3px 3px 0 #352d25,
+        0 0 30px rgba(0,0,0,0.7);
+}
+
+.hero h2 {
+    margin-top: 30px;
+
+    font-size: clamp(20px, 3vw, 34px);
+
+    font-weight: 500;
+
+    letter-spacing: 4px;
+}
+
+.hero p {
+    margin-top: 20px;
+
+    font-size: 20px;
+
+    color: var(--muted);
+}
+
+.hero-buttons {
+    margin-top: 40px;
+
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.button {
+    padding: 13px 25px;
+
+    font-family: "Special Elite", monospace;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+    border: 1px solid var(--paper);
+
+    transition: 0.3s;
+}
+
+.button.primary {
+    background: var(--paper);
+    color: var(--black);
+}
+
+.button.secondary {
+    background: transparent;
+    color: var(--paper);
+}
+
+.button:hover {
+    transform: translateY(-3px);
+}
+
+.button.secondary:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+.warning {
+    position: absolute;
+
+    bottom: 25px;
+    left: 0;
+
+    width: 100%;
+
+    text-align: center;
+
+    font-family: "Special Elite", monospace;
+
+    font-size: 9px;
+
+    color: var(--red);
+
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   INTRO
+========================================= */
+
+.intro {
+    padding: 120px 8%;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #40382f 0%,
+            #28241f 60%,
+            #171817 100%
+        );
+}
+
+.paper {
+    position: relative;
+
+    max-width: 850px;
+
+    margin: auto;
+
+    padding: 70px;
+
+    background:
+        linear-gradient(
+            rgba(199,188,167,0.94),
+            rgba(190,177,154,0.94)
+        );
+
+    color: #302b24;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.5);
+
+    transform: rotate(-0.4deg);
+}
+
+.paper::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 12px;
+
+    border: 1px solid rgba(48,43,36,0.25);
+
+    pointer-events: none;
+}
+
+.stamp {
+    position: absolute;
+
+    right: 40px;
+    top: 35px;
+
+    padding: 5px 12px;
+
+    border: 2px solid var(--red);
+
+    color: var(--red);
+
+    font-family: "Special Elite", monospace;
+
+    transform: rotate(8deg);
+
+    font-size: 12px;
+}
+
+.eyebrow {
+    font-family: "Special Elite", monospace;
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+}
+
+.paper h2 {
+    margin: 20px 0;
+
+    font-size: 45px;
+
+    line-height: 1;
+}
+
+.paper p {
+    margin: 15px 0;
+
+    font-size: 20px;
+}
+
+.quote {
+    margin-top: 35px;
+
+    padding: 20px;
+
+    border-left: 4px solid var(--red);
+
+    font-size: 22px;
+
+    font-style: italic;
+}
+
+
+/* =========================================
+   SEÇÕES
+========================================= */
+
+.section {
+    padding: 120px 8%;
+}
+
+.section.dark {
+    background: #151615;
+}
+
+.section-title span {
+    font-family: "Special Elite", monospace;
+
+    color: var(--red);
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+}
+
+.section-title h2 {
+    margin-top: 15px;
+
+    max-width: 850px;
+
+    font-size: clamp(40px, 6vw, 75px);
+
+    line-height: 0.95;
+
+    font-weight: 500;
+}
+
+.line {
+    width: 100%;
+
+    height: 1px;
+
+    margin-top: 30px;
+
+    background: var(--line);
+}
+
+.section-description {
+    max-width: 700px;
+
+    margin: 40px 0;
+
+    color: var(--muted);
+
+    font-size: 21px;
+}
+
+
+/* =========================================
+   HISTÓRIA
+========================================= */
+
+.story-grid {
+    margin-top: 60px;
+
+    display: grid;
+
+    grid-template-columns: 1.3fr 1fr;
+
+    gap: 70px;
+
+    align-items: center;
+}
+
+.story-text {
+    font-size: 21px;
+}
+
+.story-text p {
+    margin-bottom: 25px;
+}
+
+.highlight {
+    color: #b86a64;
+
+    font-family: "Special Elite", monospace;
+}
+
+.classified-card {
+    position: relative;
+
+    padding: 45px;
+
+    background: #c0b49d;
+
+    color: #29251f;
+
+    transform: rotate(1deg);
+
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+.classified-card span {
+    font-family: "Special Elite", monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+}
+
+.classified-card h3 {
+    margin: 20px 0;
+
+    font-size: 30px;
+}
+
+.classified-card p {
+    margin: 15px 0;
+
+    font-size: 17px;
+}
+
+.red-line {
+    width: 100%;
+
+    height: 3px;
+
+    margin: 25px 0;
+
+    background: var(--red);
+}
+
+.classified-card small {
+    font-size: 14px;
+}
+
+
+/* =========================================
+   GAMEPLAY
+========================================= */
+
+.gameplay {
+    background: #201c18;
+}
+
+.gameplay-image {
+    max-width: 1100px;
+
+    margin: 50px auto;
+
+    position: relative;
+
+    border: 1px solid var(--line);
+
+    box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+}
+
+.gameplay-image img {
+    width: 100%;
+}
+
+.image-caption {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    padding: 10px 15px;
+
+    background: rgba(0,0,0,0.8);
+
+    font-family: "Special Elite", monospace;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+}
+
+.mechanics {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 25px;
+
+    margin-top: 60px;
+}
+
+.mechanic {
+    padding: 30px;
+
+    border-top: 1px solid var(--line);
+}
+
+.mechanic-number {
+    font-family: "Special Elite", monospace;
+
+    color: var(--red);
+
+    margin-bottom: 20px;
+}
+
+.mechanic h3 {
+    font-size: 23px;
+
+    margin-bottom: 10px;
+}
+
+.mechanic p {
+    color: var(--muted);
+
+    font-size: 17px;
+}
+
+
+/* =========================================
+   INTERFACE
+========================================= */
+
+.interface-section {
+    padding: 120px 8%;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1.2fr;
+
+    gap: 70px;
+
+    align-items: center;
+
+    background: #111211;
+}
+
+.interface-text > span {
+    font-family: "Special Elite", monospace;
+
+    color: var(--red);
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+}
+
+.interface-text h2 {
+    margin: 20px 0;
+
+    font-size: clamp(40px, 5vw, 65px);
+
+    line-height: 0.95;
+}
+
+.interface-text p {
+    color: var(--muted);
+
+    font-size: 19px;
+
+    margin-bottom: 30px;
+}
+
+.interface-text ul {
+    list-style: none;
+}
+
+.interface-text li {
+    padding: 12px 0;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.interface-text strong {
+    color: var(--paper);
+}
+
+.gameplay-secondary {
+    border: 1px solid var(--line);
+
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+
+/* =========================================
+   PROGRESSÃO
+========================================= */
+
+.progression-intro {
+    max-width: 800px;
+
+    margin: 50px 0;
+
+    font-size: 22px;
+}
+
+.progression-intro p {
+    margin-bottom: 20px;
+}
+
+.timeline {
+    margin-top: 80px;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    border-top: 1px solid var(--line);
+}
+
+.timeline-item {
+    padding: 35px 25px;
+
+    border-right: 1px solid var(--line);
+}
+
+.timeline-item:last-child {
+    border-right: none;
+}
+
+.timeline-item span {
+    font-family: "Special Elite", monospace;
+
+    font-size: 10px;
+
+    color: var(--red);
+}
+
+.timeline-item h3 {
+    margin: 20px 0;
+
+    font-size: 24px;
+}
+
+.timeline-item p {
+    color: var(--muted);
+
+    font-size: 17px;
+}
+
+
+/* =========================================
+   FAMÍLIA
+========================================= */
+
+.family {
+    padding: 120px 8%;
+
+    display: grid;
+
+    grid-template-columns: 1.2fr 0.8fr;
+
+    gap: 80px;
+
+    align-items: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #27231e,
+            #151615
+        );
+}
+
+.family-content > span {
+    font-family: "Special Elite", monospace;
+
+    font-size: 11px;
+
+    color: var(--red);
+
+    letter-spacing: 3px;
+}
+
+.family-content h2 {
+    margin: 20px 0 30px;
+
+    font-size: clamp(45px, 6vw, 75px);
+
+    line-height: 0.9;
+}
+
+.family-content p {
+    max-width: 700px;
+
+    margin: 15px 0;
+
+    font-size: 19px;
+
+    color: var(--muted);
+}
+
+.warning-text {
+    color: #b86a64 !important;
+
+    font-family: "Special Elite", monospace;
+}
+
+.family-card {
+    padding: 40px;
+
+    background: #171817;
+
+    border: 1px solid var(--line);
+
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+.family-card > span {
+    font-family: "Special Elite", monospace;
+
+    font-size: 10px;
+
+    color: var(--red);
+}
+
+.health {
+    margin: 35px 0;
+}
+
+.person {
+    padding: 18px 0;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.hearts {
+    color: #9b4a45;
+
+    letter-spacing: 4px;
+}
+
+.family-card p {
+    color: var(--muted);
+}
+
+.family-card strong {
+    color: var(--paper);
+}
+
+.spend-button {
+    width: 100%;
+
+    padding: 14px;
+
+    margin-top: 20px;
+
+    border: 1px solid var(--red);
+
+    background: transparent;
+
+    color: var(--paper);
+
+    font-family: "Special Elite", monospace;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.spend-button:hover {
+    background: var(--red-dark);
+}
+
+
+/* =========================================
+   MODOS
+========================================= */
+
+.modes {
+    background: #c1b59e;
+
+    color: #29251f;
+}
+
+.modes .section-title span {
+    color: var(--red-dark);
+}
+
+.modes .line {
+    background: rgba(41,37,31,0.3);
+}
+
+.mode-grid {
+    margin-top: 60px;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+.mode-card {
+    padding: 40px;
+
+    border: 1px solid rgba(41,37,31,0.3);
+
+    background: rgba(255,255,255,0.08);
+
+    transition: 0.3s;
+}
+
+.mode-card:hover {
+    transform: translateY(-8px);
+
+    background: rgba(255,255,255,0.18);
+}
+
+.mode-card > span {
+    font-family: "Special Elite", monospace;
+
+    font-size: 10px;
+
+    color: var(--red-dark);
+}
+
+.mode-card h3 {
+    margin: 20px 0;
+
+    font-size: 38px;
+
+    font-family: "Special Elite", monospace;
+}
+
+.mode-card p {
+    font-size: 20px;
+}
+
+.mode-card small {
+    display: block;
+
+    margin-top: 25px;
+
+    font-size: 15px;
+}
+
+
+/* =========================================
+   FINAL
+========================================= */
+
+.final {
+    min-height: 80vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            rgba(15,16,15,0.82),
+            rgba(15,16,15,0.96)
+        ),
+        url("assets/gameplay-1.png");
+
+    background-size: cover;
+
+    background-position: center;
+}
+
+.final-content {
+    position: relative;
+
+    z-index: 2;
+
+    padding: 30px;
+}
+
+.final-content p {
+    font-family: "Special Elite", monospace;
+
+    color: var(--red);
+
+    letter-spacing: 5px;
+}
+
+.final-content h2 {
+    margin: 25px 0;
+
+    font-size: clamp(55px, 9vw, 110px);
+
+    line-height: 0.8;
+
+    color: var(--paper);
+}
+
+.final-content h3 {
+    font-size: clamp(25px, 4vw, 45px);
+
+    font-weight: 500;
+}
+
+.final-content span {
+    display: block;
+
+    margin-top: 20px;
+
+    font-family: "Special Elite", monospace;
+
+    color: var(--red);
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    padding: 50px 8%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+    background: #0c0d0c;
+
+    border-top: 1px solid var(--line);
+}
+
+footer strong {
+    font-family: "Special Elite", monospace;
+
+    letter-spacing: 3px;
+}
+
+footer p {
+    color: var(--muted);
+
+    margin-top: 8px;
+}
+
+.footer-warning {
+    text-align: right;
+
+    font-family: "Special Elite", monospace;
+
+    font-size: 9px;
+
+    color: var(--muted);
+
+    line-height: 2;
+}
+
+
+/* =========================================
+   RESPONSIVO
+========================================= */
+
+@media (max-width: 900px) {
+
+    .navbar nav {
+        display: none;
+
+        position: absolute;
+
+        top: 80px;
+        left: 0;
+
+        width: 100%;
+
+        padding: 30px;
+
+        flex-direction: column;
+
+        background: #111211;
+    }
+
+    .navbar nav.active {
+        display: flex;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .story-grid,
+    .interface-section,
+    .family {
+        grid-template-columns: 1fr;
+    }
+
+    .mechanics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .timeline {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .timeline-item {
+        border-bottom: 1px solid var(--line);
+    }
+
+    .mode-grid {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+
+    .footer-warning {
+        text-align: left;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 0 20px;
+    }
+
+    .hero h1 {
+        letter-spacing: 4px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .paper {
+        padding: 40px 25px;
+    }
+
+    .mechanics,
+    .timeline {
+        grid-template-columns: 1fr;
+    }
+
+    .section,
+    .intro,
+    .family,
+    .interface-section {
+        padding: 80px 6%;
+    }
+}
